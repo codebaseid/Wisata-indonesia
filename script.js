@@ -1,603 +1,393 @@
-(() => {
-  "use strict";
+const PHOTO_URLS = {
+  uluwatu: "https://images.unsplash.com/photo-1752153417364-2e41ffac2db3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8",
+  cliffTemple: "https://images.unsplash.com/photo-1772796029861-9d9c17734929?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  ulunDanu: "https://images.unsplash.com/photo-1774960693655-33ca35130bbd?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  seaTemple: "https://images.unsplash.com/photo-1767935656873-5a52d0202cd3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  sunsetTemple: "https://images.unsplash.com/photo-1766854276952-92d53949d10d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  mountain: "https://plus.unsplash.com/premium_photo-1730035377575-67e5522b09c9?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  culture: "https://plus.unsplash.com/premium_photo-1677829177642-30def98b0963?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  coast: "https://plus.unsplash.com/premium_photo-1668883189152-d771c402c385?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxM2MyMDI3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+};
 
-  const categories = [
-    { id: "all", label: "Semua cerita", icon: "✳" },
-    { id: "nature", label: "Alam & Gunung", icon: "⛰" },
-    { id: "beach", label: "Pantai & Bahari", icon: "〰" },
-    { id: "culture", label: "Budaya & Sejarah", icon: "⌂" },
-    { id: "city", label: "Kuliner & Kota", icon: "✦" }
-  ];
-  const categoryNames = Object.fromEntries(categories.map((item) => [item.id, item.label]));
-  const destinations = [
-    { id: "raja-ampat", name: "Raja Ampat", location: "Papua Barat Daya", category: "beach", price: 2850000, duration: "4 hari 3 malam", highlight: "Snorkeling di surga bawah laut", rating: "4.9", image: "photo-1516690561799-46d8f74f9abf", keywords: "wayag piaynemo diving papua" },
-    { id: "labuan-bajo", name: "Labuan Bajo", location: "Nusa Tenggara Timur", category: "beach", price: 1950000, duration: "3 hari 2 malam", highlight: "Berlayar, Komodo, dan pink beach", rating: "4.9", image: "photo-1530789253388-582c481c54b0", keywords: "komodo flores sailing pulau" },
-    { id: "ubud", name: "Ubud & Kintamani", location: "Bali", category: "culture", price: 890000, duration: "2 hari 1 malam", highlight: "Sawah terasering & sunrise Batur", rating: "4.8", image: "photo-1518548419970-58e3b4079ab2", keywords: "bali pura budaya gunung" },
-    { id: "bromo", name: "Gunung Bromo", location: "Jawa Timur", category: "nature", price: 675000, duration: "2 hari 1 malam", highlight: "Sunrise, lautan pasir, kawah", rating: "4.8", image: "photo-1519681393784-d120267933ba", keywords: "tengger malang gunung sunrise" },
-    { id: "yogyakarta", name: "Yogyakarta", location: "DI Yogyakarta", category: "culture", price: 520000, duration: "2 hari 1 malam", highlight: "Candi, kampung seni, dan gudeg", rating: "4.7", image: "photo-1596402184320-417e7178b2cd", keywords: "jogja borobudur prambanan malioboro" },
-    { id: "belitung", name: "Belitung", location: "Kepulauan Bangka Belitung", category: "beach", price: 1280000, duration: "3 hari 2 malam", highlight: "Island hopping & batu granit", rating: "4.8", image: "photo-1500375592092-40eb2168fd21", keywords: "tanjung tinggi pantai laut" },
-    { id: "toraja", name: "Tana Toraja", location: "Sulawesi Selatan", category: "culture", price: 1420000, duration: "3 hari 2 malam", highlight: "Tongkonan & kisah leluhur", rating: "4.7", image: "photo-1516026672322-bc52d61a55d5", keywords: "makassar budaya rumah adat" },
-    { id: "toba", name: "Danau Toba", location: "Sumatera Utara", category: "nature", price: 1150000, duration: "3 hari 2 malam", highlight: "Danau vulkanik & Pulau Samosir", rating: "4.8", image: "photo-1470770841072-f978cf4d019e", keywords: "medan samosir bukit holbung" },
-    { id: "lombok", name: "Lombok & Gili", location: "Nusa Tenggara Barat", category: "beach", price: 1375000, duration: "3 hari 2 malam", highlight: "Pantai bening & pulau tanpa kendaraan", rating: "4.8", image: "photo-1500530855697-b586d89ba3ee", keywords: "senggigi mataram snorkeling" },
-    { id: "karimunjawa", name: "Karimunjawa", location: "Jawa Tengah", category: "beach", price: 980000, duration: "3 hari 2 malam", highlight: "Snorkeling di taman laut tropis", rating: "4.7", image: "photo-1507525428034-b723cf961d3e", keywords: "jepara pulau laut snorkeling" },
-    { id: "bandung", name: "Bandung", location: "Jawa Barat", category: "city", price: 465000, duration: "2 hari 1 malam", highlight: "Kopi, kuliner, dan udara sejuk", rating: "4.6", image: "photo-1517248135467-4c7edcad34c4", keywords: "lembang cafe kuliner kota" },
-    { id: "malang", name: "Malang & Batu", location: "Jawa Timur", category: "city", price: 595000, duration: "2 hari 1 malam", highlight: "Jelajah kota, apel, dan air terjun", rating: "4.7", image: "photo-1470252649378-9c29740c9fa8", keywords: "batu jatim kuliner coban" }
-  ];
-  const pockets = [
-    { id: "nature", name: "Alam & Gunung", icon: "⛰", limit: 3500000 },
-    { id: "beach", name: "Pantai & Bahari", icon: "〰", limit: 4000000 },
-    { id: "culture", name: "Budaya & Sejarah", icon: "⌂", limit: 2500000 },
-    { id: "city", name: "Kuliner & Kota", icon: "✦", limit: 2000000 }
-  ];
-  const STORAGE = { cart: "ruangJelajah.cart.v1", history: "ruangJelajah.history.v1", budget: "ruangJelajah.budget.v1", user: "ruangJelajah.user.v1" };
-  const initialBudget = { total: 12000000, balance: 8500000, spent: 0, pocketLimits: Object.fromEntries(pockets.map((pocket) => [pocket.id, pocket.limit])) };
-  const state = {
-    cart: readStorage(STORAGE.cart, []),
-    history: readStorage(STORAGE.history, []),
-    budget: { ...initialBudget, ...readStorage(STORAGE.budget, {}) },
-    user: readStorage(STORAGE.user, null),
-    category: "all",
-    query: "",
-    sortLowFirst: true,
-    pocketEditing: null,
-    commandItems: [],
-    commandActive: 0,
-    lenis: null
-  };
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const id = (value) => document.getElementById(value);
-  const formatMoney = (value) => `Rp ${Math.max(0, Number(value) || 0).toLocaleString("id-ID")}`;
-  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-  const fallbackImage = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560"><rect width="900" height="560" fill="#d9e2d8"/><circle cx="680" cy="145" r="72" fill="#e9b46b"/><path d="M0 390 260 155l160 160 170-205 310 280v170H0z" fill="#819780"/><path d="M0 440h900v120H0z" fill="#91aaa0"/><text x="50%" y="92%" text-anchor="middle" fill="#2b1d14" font-family="sans-serif" font-size="24">Ruang Jelajah · Indonesia</text></svg>');
+const destinations = [
+  {
+    name: "Pura Luhur Uluwatu", place: "Badung, Bali", region: "Bali", category: "Budaya & Warisan",
+    image: PHOTO_URLS.uluwatu, position: "center 55%", time: "Apr – Okt",
+    description: "Pura sakral di ujung tebing, berpadu dengan cakrawala Samudra Hindia.",
+    story: "Berdiri anggun di atas tebing yang menghadap Samudra Hindia, Uluwatu menghadirkan perpaduan spiritualitas dan panorama laut yang tak terlupakan. Saat matahari turun, langit senja menjadi panggung bagi siluet pura dan pertunjukan Kecak.",
+    attractions: ["Tebing Samudra Hindia", "Tari Kecak senja", "Panorama matahari terbenam"],
+    tip: "Kenakan kain sarung di area pura, datang sebelum senja, dan jaga barang bawaan dari monyet."
+  },
+  {
+    name: "Tanah Lot", place: "Tabanan, Bali", region: "Bali", category: "Pantai & Bahari",
+    image: PHOTO_URLS.cliffTemple, position: "center 54%", time: "Apr – Okt",
+    description: "Pura di atas karang yang tampak mengapung saat ombak pasang.",
+    story: "Di pesisir barat Bali, Tanah Lot berdiri di atas formasi batu karang yang dipahat ombak. Saat air laut surut, jalur berbatu terbuka; ketika pasang, pura tampak terpisah dari daratan dan menjadi siluet ikonik.",
+    attractions: ["Pura di atas karang", "Kolam air suci", "Langit jingga pesisir"],
+    tip: "Cek waktu pasang-surut sebelum berkunjung dan nikmati matahari terbenam dari jalur tebing."
+  },
+  {
+    name: "Pura Ulun Danu Bratan", place: "Bedugul, Bali", region: "Bali", category: "Budaya & Warisan",
+    image: PHOTO_URLS.ulunDanu, position: "center 48%", time: "Apr – Okt",
+    description: "Pura danau yang seolah mengapung di antara kabut dan pegunungan.",
+    story: "Di tepi Danau Bratan yang sejuk, kompleks pura ini berpadu dengan air tenang dan latar pegunungan Bedugul. Kabut pagi yang tipis memberi suasana hening pada lanskap yang telah menjadi salah satu wajah Bali.",
+    attractions: ["Pemandangan Danau Bratan", "Udara pegunungan", "Taman dan pura tepi air"],
+    tip: "Datang pagi untuk suasana lebih tenang dan udara sejuk; bawa lapisan pakaian hangat."
+  },
+  {
+    name: "Pura Batu Bolong", place: "Tabanan, Bali", region: "Bali", category: "Pantai & Bahari",
+    image: PHOTO_URLS.seaTemple, position: "center 55%", time: "Mei – Sep",
+    description: "Lengkung batu karang dan pura kecil yang menyambut debur laut.",
+    story: "Sebuah lengkung alami pada batu karang menjadi bingkai khas Pura Batu Bolong. Terletak di pesisir yang dramatis, tempat ini memperlihatkan bagaimana lanskap laut dan ruang spiritual berpaut erat dalam kehidupan Bali.",
+    attractions: ["Lengkung karang alami", "Pura di bibir pantai", "Ombak Samudra Hindia"],
+    tip: "Pilih alas kaki yang nyaman untuk jalur berbatu dan patuhi batas aman di tepi tebing."
+  },
+  {
+    name: "Senja di Uluwatu", place: "Pecatu, Bali", region: "Bali", category: "Pantai & Bahari",
+    image: PHOTO_URLS.sunsetTemple, position: "center 50%", time: "Apr – Okt",
+    description: "Siluet pura dan tebing menjadi bingkai senja di ujung selatan Bali.",
+    story: "Ketika cahaya sore menghangat, tebing kapur Uluwatu dan garis laut membentuk panorama senja yang khas. Pemandangan ini menjadi pengingat sederhana tentang indahnya melambat dan menyaksikan hari berakhir.",
+    attractions: ["Pemandangan senja", "Garis tebing pesisir", "Siluet pura"],
+    tip: "Periksa jadwal pertunjukan dan datang lebih awal untuk mendapat tempat dengan pandangan leluasa."
+  },
+  {
+    name: "Pegunungan Nusantara", place: "Bali & kepulauan Indonesia", region: "Kepulauan Indonesia", category: "Pegunungan & Alam",
+    image: PHOTO_URLS.mountain, position: "center 55%", time: "Apr – Okt",
+    description: "Lereng hijau dan punggung gunung mengajak menjelajah udara yang lebih sejuk.",
+    story: "Dari dataran tinggi Bali hingga pegunungan di berbagai pulau, lanskap hijau Indonesia menghadirkan ruang untuk berjalan, mengamati alam, dan menikmati perubahan warna langit. Setiap jalur punya ritme dan cerita yang berbeda.",
+    attractions: ["Lanskap perbukitan", "Udara sejuk", "Jalur jelajah alam"],
+    tip: "Gunakan pemandu lokal untuk jalur yang belum dikenal dan cek cuaca sebelum memulai perjalanan."
+  },
+  {
+    name: "Warisan Arsitektur Bali", place: "Bali", region: "Bali", category: "Budaya & Warisan",
+    image: PHOTO_URLS.culture, position: "center 50%", time: "Sepanjang tahun",
+    description: "Detail arsitektur dan suasana pura merekam tradisi yang terus hidup.",
+    story: "Gerbang, ukiran batu, dan tata ruang pura memperlihatkan keterampilan serta nilai yang diwariskan lintas generasi. Mengunjungi situs budaya dengan penuh hormat membuka kesempatan untuk memahami hubungan masyarakat dengan alam dan keyakinannya.",
+    attractions: ["Detail ukiran tradisional", "Arsitektur pura", "Ruang budaya yang hidup"],
+    tip: "Pilih pakaian yang sopan, ikuti aturan setempat, dan tanyakan sebelum memotret kegiatan ibadah."
+  },
+  {
+    name: "Pesisir Tropis Indonesia", place: "Kepulauan Indonesia", region: "Nusantara", category: "Pantai & Bahari",
+    image: PHOTO_URLS.coast, position: "center 58%", time: "Apr – Okt",
+    description: "Pantai berpasir, air jernih, dan garis pesisir tropis yang menenangkan.",
+    story: "Ribuan pulau membentangkan pesisir dengan karakter berbeda: ada teluk yang tenang, pantai berpasir putih, hingga tepian berbatu yang terbuka ke laut lepas. Keindahan ini mengajak kita menikmati laut sekaligus merawatnya.",
+    attractions: ["Pemandangan laut tropis", "Garis pantai beragam", "Suasana pulau"],
+    tip: "Bawa kembali sampah, gunakan tabir surya ramah terumbu, dan hormati ruang hidup masyarakat pesisir."
+  },
+  {
+    name: "Tebing Karang Selatan", place: "Pesisir selatan Bali", region: "Bali", category: "Pantai & Bahari",
+    image: PHOTO_URLS.cliffTemple, position: "center 68%", time: "Apr – Okt",
+    description: "Hamparan biru dan batu karang menghadirkan wajah pesisir yang megah.",
+    story: "Pesisir selatan Bali terkenal dengan tebing kapur yang langsung bertemu Samudra Hindia. Dari atas, garis ombak dan batu karang menyusun panorama luas yang berubah mengikuti cahaya sepanjang hari.",
+    attractions: ["Tebing kapur pesisir", "Ombak laut lepas", "Panorama dari atas bukit"],
+    tip: "Tetap berada di jalur yang ditandai dan hindari berdiri terlalu dekat dengan bibir tebing."
+  },
+  {
+    name: "Dataran Tinggi Berkabut", place: "Kepulauan Indonesia", region: "Nusantara", category: "Pegunungan & Alam",
+    image: PHOTO_URLS.mountain, position: "center 38%", time: "Mei – Sep",
+    description: "Kabut pagi, lembah hijau, dan bentang alam yang terasa begitu lapang.",
+    story: "Dataran tinggi Indonesia menyimpan kebun, hutan, dan lembah yang diselimuti kabut pagi. Perjalanan perlahan di wilayah ini memberi kesempatan untuk berjumpa dengan lanskap sekaligus kehidupan masyarakat setempat.",
+    attractions: ["Kabut pagi di lembah", "Pemandangan perbukitan", "Kehidupan desa pegunungan"],
+    tip: "Siapkan jaket ringan dan dukung usaha lokal dengan menggunakan jasa pemandu dari sekitar."
+  }
+];
 
-  function readStorage(key, fallback) {
-    try {
-      const value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : fallback;
-    } catch (error) {
-      console.warn(`Tidak dapat membaca penyimpanan lokal (${key}).`, error);
-      return fallback;
-    }
-  }
-  function save(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (error) {
-      console.warn(`Tidak dapat menyimpan data lokal (${key}).`, error);
-      showToast("Penyimpanan perangkat penuh atau tidak tersedia.");
-    }
-  }
-  function photoUrl(photo, width = 900) {
-    return `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=${width}&q=80`;
-  }
-  function setupDate() {
-    const now = new Date();
-    const dateText = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
-    id("today-date").textContent = dateText.charAt(0).toUpperCase() + dateText.slice(1);
-    id("year").textContent = now.getFullYear();
-    id("booking-date").min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const dayOfYear = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86400000);
-    id("period-progress").textContent = `${now.toLocaleDateString("id-ID", { month: "long" })} · ${Math.round((dayOfYear / 365) * 100)}% periode`;
-  }
-  function renderBudget() {
-    const remaining = Math.max(0, state.budget.total - state.budget.spent);
-    const percent = state.budget.total ? Math.min(100, Math.round((state.budget.spent / state.budget.total) * 100)) : 0;
-    id("budget-remaining").textContent = formatMoney(remaining);
-    id("budget-total").textContent = formatMoney(state.budget.total);
-    id("budget-percent").textContent = `${percent}%`;
-    id("budget-progress").style.width = `${percent}%`;
-    id("travel-balance").textContent = formatMoney(state.budget.balance);
-  }
-  function categorySpent(categoryId) {
-    return state.history.reduce((sum, booking) => sum + booking.items.filter((item) => item.category === categoryId).reduce((itemSum, item) => itemSum + item.price * item.quantity, 0), 0);
-  }
-  function renderPockets() {
-    id("pocket-grid").innerHTML = pockets.map((pocket) => {
-      const limit = Number(state.budget.pocketLimits[pocket.id]) || 0;
-      const spent = categorySpent(pocket.id);
-      const percent = limit ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
-      return `<article class="pocket-card"><div class="pocket-top"><span class="pocket-icon">${pocket.icon}</span><span class="pocket-percent">${percent}%</span></div><h3>${pocket.name}</h3><div class="pocket-spent"><strong>${formatMoney(spent)}</strong> / ${formatMoney(limit)}</div><div class="pocket-track"><span style="width:${percent}%"></span></div><div class="pocket-footer"><span class="pocket-limit">Batas bujet</span><button type="button" class="pocket-edit" data-action="edit-pocket" data-pocket="${pocket.id}">Atur</button></div></article>`;
-    }).join("");
-  }
-  function renderFilters() {
-    id("category-filters").innerHTML = categories.map((category) => `<button type="button" class="filter-chip${state.category === category.id ? " active" : ""}" data-category="${category.id}">${category.icon} &nbsp;${category.label}</button>`).join("");
-  }
-  function filteredDestinations() {
-    const query = state.query.trim().toLocaleLowerCase("id");
-    const filtered = destinations.filter((destination) => {
-      const categoryMatches = state.category === "all" || destination.category === state.category;
-      const searchText = `${destination.name} ${destination.location} ${destination.highlight} ${destination.keywords} ${categoryNames[destination.category]}`.toLocaleLowerCase("id");
-      return categoryMatches && (!query || searchText.includes(query));
+const galleryItems = [
+  { title: "Pura Luhur Uluwatu", place: "Bali · Pesisir selatan", image: PHOTO_URLS.uluwatu, position: "center 55%" },
+  { title: "Karang di tepi samudra", place: "Bali · Pesisir barat", image: PHOTO_URLS.cliffTemple, position: "center 55%" },
+  { title: "Danau di bawah pegunungan", place: "Bedugul · Bali", image: PHOTO_URLS.ulunDanu, position: "center 48%" },
+  { title: "Lanskap hijau Nusantara", place: "Pegunungan Indonesia", image: PHOTO_URLS.mountain, position: "center 56%" },
+  { title: "Warisan arsitektur", place: "Bali · Budaya", image: PHOTO_URLS.culture, position: "center 50%" },
+  { title: "Pesisir tropis", place: "Kepulauan Indonesia", image: PHOTO_URLS.coast, position: "center 58%" },
+  { title: "Pura karang di laut", place: "Bali · Pesisir", image: PHOTO_URLS.seaTemple, position: "center 54%" },
+  { title: "Senja di atas tebing", place: "Uluwatu · Bali", image: PHOTO_URLS.sunsetTemple, position: "center 50%" }
+];
+
+const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#b9d1c7"/><stop offset="1" stop-color="#f0d8b8"/></linearGradient></defs><rect width="1200" height="800" fill="url(#s)"/><circle cx="920" cy="170" r="72" fill="#f3c58e" opacity=".85"/><path d="M0 500 260 290l190 160 210-240 250 260 150-135 140 130v335H0Z" fill="#668579"/><path d="M0 575q190-100 390 0t410 0 400 0v225H0Z" fill="#567f79"/><path d="M0 650q190-65 390 0t410 0 400 0v150H0Z" fill="#88aaa0"/><path d="M515 475h175v155H515zM495 474l108-128 108 128z" fill="#f2e7d2"/><path d="M566 510h73v120h-73zM590 545h26v40h-26z" fill="#b87951"/><path d="M500 640h205v17H500z" fill="#355747"/><text x="600" y="730" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="29" letter-spacing="8">PESONA NUSANTARA</text></svg>`;
+const fallbackImage = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(fallbackSvg)}`;
+
+function useImageFallback(image) {
+  image.onerror = null;
+  image.src = fallbackImage;
+}
+
+function createImage(source, alt, className, position) {
+  const image = document.createElement("img");
+  image.src = source;
+  image.alt = alt;
+  image.className = className || "";
+  image.loading = "lazy";
+  image.onerror = () => useImageFallback(image);
+  if (position) image.style.objectPosition = position;
+  return image;
+}
+
+const grid = document.querySelector("#destination-grid");
+const emptyState = document.querySelector("#empty-state");
+const resultCount = document.querySelector("#result-count");
+const searchInput = document.querySelector("#site-search");
+const filterButtons = [...document.querySelectorAll(".filter-chip")];
+const modalBackdrop = document.querySelector("#modal-backdrop");
+const modal = document.querySelector("#showcase-modal");
+const modalContent = document.querySelector("#modal-content");
+const modalClose = document.querySelector(".modal-close");
+let activeFilter = "Semua";
+let activeGalleryIndex = 0;
+let lastFocusedElement = null;
+
+window.useImageFallback = useImageFallback;
+
+function renderDestinations() {
+  const query = searchInput.value.trim().toLocaleLowerCase("id");
+  const filtered = destinations.filter((item) => {
+    const matchesCategory = activeFilter === "Semua" || item.category === activeFilter;
+    const searchText = [item.name, item.place, item.region, item.category, item.description, item.story, ...item.attractions].join(" ").toLocaleLowerCase("id");
+    return matchesCategory && (!query || searchText.includes(query));
+  });
+
+  grid.replaceChildren();
+  filtered.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "destination-card";
+    card.style.animationDelay = `${Math.min(index * 45, 270)}ms`;
+
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "card-image-wrap";
+    imageWrap.append(createImage(item.image, item.name, "card-image", item.position));
+    const category = document.createElement("span");
+    category.className = "card-category";
+    category.textContent = item.category;
+    imageWrap.append(category);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+    const location = document.createElement("p");
+    location.className = "card-location";
+    location.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>';
+    const locationText = document.createElement("span");
+    locationText.textContent = item.place;
+    location.append(locationText);
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    title.textContent = item.name;
+    const description = document.createElement("p");
+    description.className = "card-description";
+    description.textContent = item.description;
+    const footer = document.createElement("div");
+    footer.className = "card-footer";
+    const time = document.createElement("span");
+    time.className = "best-time";
+    time.innerHTML = `<strong>Waktu terbaik</strong> · ${item.time}`;
+    const detail = document.createElement("button");
+    detail.className = "card-detail";
+    detail.type = "button";
+    detail.textContent = "Lihat Detail ↗";
+    detail.setAttribute("aria-label", `Lihat detail ${item.name}`);
+    detail.addEventListener("click", () => openDetail(item, detail));
+    footer.append(time, detail);
+    body.append(location, title, description, footer);
+    card.append(imageWrap, body);
+    grid.append(card);
+  });
+  resultCount.textContent = `${filtered.length} destinasi`;
+  emptyState.hidden = filtered.length !== 0;
+  grid.hidden = filtered.length === 0;
+}
+
+function renderGallery() {
+  const gallery = document.querySelector("#gallery-grid");
+  galleryItems.slice(0, 5).forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gallery-item";
+    button.setAttribute("aria-label", `Buka foto ${item.title}`);
+    button.addEventListener("click", () => openGallery(index, button));
+    button.append(createImage(item.image, item.title, "", item.position));
+    const label = document.createElement("span");
+    label.className = "gallery-label";
+    label.textContent = item.title;
+    const zoom = document.createElement("span");
+    zoom.className = "gallery-zoom";
+    zoom.setAttribute("aria-hidden", "true");
+    zoom.textContent = "↗";
+    button.append(label, zoom);
+    gallery.append(button);
+  });
+}
+
+function openModal(trigger) {
+  lastFocusedElement = trigger || document.activeElement;
+  modalBackdrop.hidden = false;
+  document.body.classList.add("modal-open");
+  modal.focus();
+}
+
+function closeModal() {
+  modalBackdrop.hidden = true;
+  document.body.classList.remove("modal-open");
+  modalContent.replaceChildren();
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+}
+
+function openDetail(item, trigger) {
+  modalContent.replaceChildren();
+  const layout = document.createElement("div");
+  layout.className = "detail-modal-layout";
+  const image = createImage(item.image, item.name, "detail-modal-image", item.position);
+  image.loading = "eager";
+  const copy = document.createElement("div");
+  copy.className = "detail-modal-copy";
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.innerHTML = "<span></span> Cerita keindahan";
+  const title = document.createElement("h2");
+  title.id = "modal-title";
+  title.textContent = item.name;
+  const location = document.createElement("p");
+  location.className = "detail-location";
+  location.textContent = `${item.place} · ${item.category}`;
+  const story = document.createElement("p");
+  story.className = "detail-story";
+  story.textContent = item.story;
+  const attractionsTitle = document.createElement("h3");
+  attractionsTitle.textContent = "Daya tarik utama";
+  const attractions = document.createElement("ul");
+  attractions.className = "attraction-list";
+  item.attractions.forEach((attraction) => {
+    const listItem = document.createElement("li");
+    listItem.textContent = attraction;
+    attractions.append(listItem);
+  });
+  const tipTitle = document.createElement("h3");
+  tipTitle.textContent = `Waktu terbaik · ${item.time}`;
+  const tip = document.createElement("p");
+  tip.className = "visit-tip";
+  tip.textContent = item.tip;
+  copy.append(eyebrow, title, location, story, attractionsTitle, attractions, tipTitle, tip);
+  layout.append(image, copy);
+  modalContent.append(layout);
+  openModal(trigger);
+}
+
+function renderGalleryModal() {
+  const item = galleryItems[activeGalleryIndex];
+  modalContent.replaceChildren();
+  const layout = document.createElement("div");
+  layout.className = "gallery-modal";
+  const visual = document.createElement("div");
+  visual.className = "gallery-modal-visual";
+  const counter = document.createElement("span");
+  counter.className = "gallery-counter";
+  counter.textContent = `${String(activeGalleryIndex + 1).padStart(2, "0")} / ${String(galleryItems.length).padStart(2, "0")}`;
+  const image = createImage(item.image, item.title, "", item.position);
+  image.loading = "eager";
+  const controls = document.createElement("div");
+  controls.className = "gallery-controls";
+  const previous = document.createElement("button");
+  previous.type = "button";
+  previous.setAttribute("aria-label", "Foto sebelumnya");
+  previous.textContent = "←";
+  previous.addEventListener("click", () => changeGallery(-1));
+  const next = document.createElement("button");
+  next.type = "button";
+  next.setAttribute("aria-label", "Foto berikutnya");
+  next.textContent = "→";
+  next.addEventListener("click", () => changeGallery(1));
+  controls.append(previous, next);
+  visual.append(counter, image, controls);
+  const copy = document.createElement("div");
+  copy.className = "gallery-modal-copy";
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.innerHTML = "<span></span> Galeri keindahan";
+  const title = document.createElement("h2");
+  title.id = "modal-title";
+  title.textContent = item.title;
+  const place = document.createElement("p");
+  place.textContent = item.place;
+  copy.append(eyebrow, title, place);
+  layout.append(visual, copy);
+  modalContent.append(layout);
+}
+
+function openGallery(index, trigger) {
+  activeGalleryIndex = index;
+  renderGalleryModal();
+  openModal(trigger);
+}
+
+function changeGallery(direction) {
+  activeGalleryIndex = (activeGalleryIndex + direction + galleryItems.length) % galleryItems.length;
+  renderGalleryModal();
+  modal.focus();
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    filterButtons.forEach((filter) => {
+      const selected = filter === button;
+      filter.classList.toggle("is-active", selected);
+      filter.setAttribute("aria-pressed", String(selected));
     });
-    return filtered.sort((a, b) => state.sortLowFirst ? a.price - b.price : b.price - a.price);
-  }
-  function renderDestinations(showSkeleton = false) {
-    const grid = id("destination-grid");
-    if (showSkeleton) {
-      id("empty-state").classList.add("hidden");
-      grid.innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-card"><div class="skeleton-block skeleton-image"></div><div class="skeleton-lines"><div class="skeleton-block skeleton-line medium"></div><div class="skeleton-block skeleton-line long"></div><div class="skeleton-block skeleton-line short"></div><div class="skeleton-block skeleton-line long"></div></div></div>').join("");
-      window.setTimeout(() => renderDestinations(false), 240);
-      return;
-    }
-    const items = filteredDestinations();
-    id("results-label").textContent = `${items.length} ${items.length === 1 ? "cerita" : "cerita"} untuk dijelajahi`;
-    if (!items.length) {
-      grid.innerHTML = "";
-      id("empty-state").classList.remove("hidden");
-      return;
-    }
-    id("empty-state").classList.add("hidden");
-    grid.innerHTML = items.map((destination, index) => {
-      const selected = state.cart.some((item) => item.id === destination.id);
-      return `<article class="destination-card" data-destination="${destination.id}"><div class="destination-image-wrap"><img class="destination-image" src="${photoUrl(destination.image, 780)}" alt="Pemandangan ${destination.name}" loading="lazy"><span class="image-tag">${categoryNames[destination.category]}</span><span class="image-number">RJ.0${index + 1}</span></div><div class="destination-info"><div class="destination-title-row"><div><h3>${destination.name}</h3><p class="destination-location">⌖ ${destination.location}</p></div><span class="destination-rating">✦ ${destination.rating}</span></div><p class="destination-highlight"><b>${destination.duration}</b> · ${destination.highlight}</p><div class="destination-price-row"><div class="destination-price"><small>Mulai dari / orang</small><strong>${formatMoney(destination.price)}</strong></div><button type="button" class="add-plan${selected ? " added" : ""}" data-action="add-plan" data-destination="${destination.id}">${selected ? "✓ Ditambahkan" : "+ Masuk rencana"}</button></div></div></article>`;
-    }).join("");
-    grid.querySelectorAll("img").forEach((image) => image.addEventListener("error", () => { image.src = fallbackImage; }, { once: true }));
-    animateCards();
-  }
-  function renderCart() {
-    state.cart = state.cart.filter((item) => destinations.some((destination) => destination.id === item.id) && item.quantity > 0);
-    const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-    ["plan-count", "plan-count-large", "mobile-cart-count"].forEach((key) => { id(key).textContent = count; });
-    id("cart-summary-count").textContent = `${state.cart.length} item`;
-    const empty = state.cart.length === 0;
-    id("cart-empty").classList.toggle("hidden", !empty);
-    id("cart-total").classList.toggle("hidden", empty);
-    id("booking-form").classList.toggle("hidden", empty);
-    if (empty) {
-      id("cart-items").innerHTML = "";
-      save(STORAGE.cart, state.cart);
-      renderDestinations(false);
-      return;
-    }
-    id("cart-items").innerHTML = state.cart.map((item) => {
-      const destination = destinations.find((place) => place.id === item.id);
-      return `<article class="cart-item"><img class="cart-thumb" src="${photoUrl(destination.image, 180)}" alt="" loading="lazy"><div><h4 class="cart-destination-name">${destination.name}</h4><p class="cart-item-location">${destination.location} · ${destination.duration}</p><div class="cart-item-price">${formatMoney(destination.price)} / orang</div></div><div><div class="quantity-control"><button type="button" data-action="quantity" data-id="${item.id}" data-change="-1" aria-label="Kurangi jumlah ${destination.name}">−</button><span>${item.quantity}</span><button type="button" data-action="quantity" data-id="${item.id}" data-change="1" aria-label="Tambah jumlah ${destination.name}">+</button></div><button type="button" class="remove-item" data-action="remove-item" data-id="${item.id}">Hapus</button></div></article>`;
-    }).join("");
-    id("cart-items").querySelectorAll("img").forEach((image) => image.addEventListener("error", () => { image.src = fallbackImage; }, { once: true }));
-    const subtotal = cartSubtotal();
-    const fee = subtotal === 0 || subtotal >= 3000000 ? 0 : 15000;
-    id("cart-subtotal").textContent = formatMoney(subtotal);
-    id("cart-fee").textContent = fee ? formatMoney(fee) : "Gratis";
-    id("cart-grand-total").textContent = formatMoney(subtotal + fee);
-    id("fee-note").textContent = fee ? "Biaya layanan Rp 15.000 · Gratis untuk subtotal di atas Rp 3.000.000" : "Biaya layanan gratis untuk subtotal di atas Rp 3.000.000.";
-    save(STORAGE.cart, state.cart);
-    renderDestinations(false);
-  }
-  function cartSubtotal() {
-    return state.cart.reduce((sum, item) => {
-      const destination = destinations.find((place) => place.id === item.id);
-      return sum + (destination ? destination.price * item.quantity : 0);
-    }, 0);
-  }
-  function renderHistory() {
-    id("history-count").textContent = state.history.length;
-    const empty = state.history.length === 0;
-    id("history-empty").classList.toggle("hidden", !empty);
-    id("history-list").classList.toggle("hidden", empty);
-    id("history-list").innerHTML = state.history.slice(0, 6).map((booking) => {
-      const names = booking.items.map((item) => `${item.name}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`).join(", ");
-      const date = booking.createdAt ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" }).format(new Date(booking.createdAt)) : "";
-      return `<article class="history-entry"><span class="history-icon">✈</span><div class="history-entry-copy"><b>${escapeHtml(names)}</b><small>${escapeHtml(booking.code)} · ${date} · ${escapeHtml(booking.payment)}</small></div><strong class="history-price">${formatMoney(booking.total)}</strong></article>`;
-    }).join("");
-  }
-  function updateUser() {
-    const name = state.user && state.user.name ? state.user.name : "Petualang";
-    id("greeting-name").textContent = name.split(" ")[0];
-    id("nav-user").textContent = state.user ? name.split(" ")[0] : "Akun demo";
-    $(".avatar-mini").textContent = name.charAt(0).toUpperCase();
-  }
-  function showToast(message) {
-    const toast = document.createElement("div");
-    toast.className = "toast";
-    toast.textContent = message;
-    id("toast-region").append(toast);
-    window.setTimeout(() => { toast.classList.add("fade"); window.setTimeout(() => toast.remove(), 300); }, 2600);
-  }
-  function openModal(name) {
-    $$(".modal-backdrop .modal").forEach((modal) => modal.classList.add("hidden"));
-    id(name).classList.remove("hidden");
-    const backdrop = id("modal-backdrop");
-    backdrop.classList.add("open");
-    backdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    if (state.lenis) state.lenis.stop();
-    if (window.Motion && typeof window.Motion.animate === "function") {
-      window.Motion.animate(id(name), { opacity: [0, 1], transform: ["translateY(12px) scale(.98)", "translateY(0) scale(1)"] }, { duration: .22, easing: "ease-out" });
-    }
-  }
-  function closeModal() {
-    const backdrop = id("modal-backdrop");
-    backdrop.classList.remove("open");
-    backdrop.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (state.lenis) state.lenis.start();
-  }
-  function setCategory(category, scrollToResults = false) {
-    if (!categories.some((item) => item.id === category)) return;
-    state.category = category;
-    renderFilters();
-    const activeFilter = document.querySelector(`[data-category="${category}"]`);
-    if (activeFilter && window.Motion && typeof window.Motion.animate === "function") {
-      window.Motion.animate(activeFilter, { scale: [.94, 1] }, { duration: .22, easing: "ease-out" });
-    }
-    renderDestinations(true);
-    if (scrollToResults) scrollToElement("explore");
-  }
-  function addToCart(destinationId) {
-    const destination = destinations.find((item) => item.id === destinationId);
-    if (!destination) return;
-    const existing = state.cart.find((item) => item.id === destinationId);
-    if (existing) existing.quantity = Math.min(20, existing.quantity + 1);
-    else state.cart.push({ id: destinationId, quantity: 1 });
-    renderCart();
-    showToast(`${destination.name} masuk ke rencanamu.`);
-  }
-  function updateQuantity(destinationId, change) {
-    const item = state.cart.find((entry) => entry.id === destinationId);
-    if (!item) return;
-    item.quantity = Math.max(0, Math.min(20, item.quantity + change));
-    state.cart = state.cart.filter((entry) => entry.quantity > 0);
-    renderCart();
-  }
-  function scrollToElement(elementId) {
-    const target = id(elementId);
-    if (!target) return;
-    if (state.lenis) state.lenis.scrollTo(target, { offset: -82 });
-    else target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  function openAccount() {
-    if (state.user) {
-      const shouldLogout = window.confirm(`Keluar dari sesi demo, ${state.user.name.split(" ")[0]}?`);
-      if (!shouldLogout) return;
-      const chip = $(".account-chip");
-      chip.classList.add("door-exit");
-      window.setTimeout(() => {
-        state.user = null;
-        save(STORAGE.user, null);
-        updateUser();
-        chip.classList.remove("door-exit");
-        showToast("Kamu sudah keluar. Sampai jumpa di perjalanan berikutnya!");
-      }, 360);
-      return;
-    }
-    id("login-form-view").classList.remove("hidden");
-    id("login-success").classList.add("hidden");
-    id("login-error").textContent = "";
-    openModal("login-modal");
-  }
-  function completeLogin(name, email) {
-    state.user = { name, email };
-    save(STORAGE.user, state.user);
-    updateUser();
-    id("success-name").textContent = name.split(" ")[0];
-    id("login-form-view").classList.add("hidden");
-    id("login-success").classList.remove("hidden");
-    const check = $(".success-check");
-    check.textContent = "";
-    window.setTimeout(() => {
-      check.textContent = "✓";
-      if (window.Motion && typeof window.Motion.animate === "function") window.Motion.animate(check, { scale: [.5, 1], rotate: [-25, 0] }, { duration: .36 });
-    }, 300);
-    window.setTimeout(() => { closeModal(); showToast(`Selamat datang, ${name.split(" ")[0]}!`); }, 1450);
-  }
-  function createBooking(event) {
-    event.preventDefault();
-    const form = id("booking-form");
-    const name = id("booking-name").value.trim();
-    const contact = id("booking-contact").value.trim();
-    const dateValue = id("booking-date").value;
-    const error = id("booking-error");
-    error.textContent = "";
-    if (!state.cart.length) { error.textContent = "Tambahkan setidaknya satu destinasi ke rencana."; return; }
-    if (name.length < 2) { error.textContent = "Isi nama lengkapmu dulu, ya."; id("booking-name").focus(); return; }
-    if (!contact || !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || /^[+\d][\d\s()-]{7,}$/.test(contact))) { error.textContent = "Masukkan email atau nomor HP yang valid."; id("booking-contact").focus(); return; }
-    if (!dateValue || dateValue < id("booking-date").min) { error.textContent = "Pilih tanggal berangkat hari ini atau setelahnya."; id("booking-date").focus(); return; }
-    const subtotal = cartSubtotal();
-    const fee = subtotal >= 3000000 ? 0 : 15000;
-    const items = state.cart.map((item) => {
-      const destination = destinations.find((place) => place.id === item.id);
-      return { id: item.id, name: destination.name, category: destination.category, price: destination.price, quantity: item.quantity };
-    });
-    const code = `RJ-${Date.now().toString().slice(-6)}`;
-    const booking = { code, name, contact, date: dateValue, payment: id("payment-method").value, items, subtotal, fee, total: subtotal + fee, createdAt: new Date().toISOString() };
-    state.history.unshift(booking);
-    state.budget.spent += booking.total;
-    state.budget.balance = Math.max(0, state.budget.balance - booking.total);
-    state.cart = [];
-    save(STORAGE.history, state.history);
-    save(STORAGE.budget, state.budget);
-    save(STORAGE.cart, state.cart);
-    renderBudget();
-    renderPockets();
-    renderHistory();
-    renderCart();
-    showReceipt(booking);
-    form.reset();
-  }
-  function showReceipt(booking) {
-    id("receipt-code").textContent = booking.code;
-    id("receipt-name").textContent = booking.name;
-    id("receipt-date").textContent = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${booking.date}T12:00:00`));
-    id("receipt-payment").textContent = booking.payment;
-    id("receipt-total").textContent = formatMoney(booking.total);
-    id("receipt-destinations").innerHTML = booking.items.map((item) => `${escapeHtml(item.name)}<small>× ${item.quantity}</small>`).join("<br>");
-    openModal("receipt-modal");
-  }
-  function startCommand() {
-    id("command-input").value = "";
-    renderCommandResults("");
-    openModal("command-modal");
-    window.setTimeout(() => id("command-input").focus(), 40);
-  }
-  function getCommandItems(query) {
-    const q = query.trim().toLocaleLowerCase("id");
-    const shortcuts = [
-      { type: "section", label: "Jelajahi destinasi", target: "explore", icon: "⌕", keywords: "jelajah destinasi cari" },
-      { type: "section", label: "Kantong bujet", target: "pockets", icon: "▤", keywords: "kantong bujet anggaran" },
-      { type: "section", label: "Rencana perjalanan", target: "plan", icon: "▣", keywords: "keranjang rencana booking" },
-      { type: "section", label: "Riwayat perjalanan", target: "history", icon: "↺", keywords: "riwayat history booking" },
-      { type: "account", label: state.user ? "Akun & keluar" : "Masuk ke akun", target: "", icon: "☺", keywords: "akun masuk login keluar profil" },
-      ...categories.filter((category) => category.id !== "all").map((category) => ({ type: "category", label: category.label, target: category.id, icon: category.icon, keywords: category.label }))
-    ];
-    const places = destinations.map((destination) => ({ type: "destination", label: destination.name, target: destination.id, icon: "⌖", keywords: `${destination.location} ${destination.keywords} ${categoryNames[destination.category]}` }));
-    return [...shortcuts, ...places].filter((item) => !q || `${item.label} ${item.keywords}`.toLocaleLowerCase("id").includes(q));
-  }
-  function renderCommandResults(query) {
-    state.commandItems = getCommandItems(query);
-    state.commandActive = 0;
-    const results = id("command-results");
-    if (!state.commandItems.length) {
-      results.innerHTML = '<div class="command-no-results">Tidak ada hasil. Coba kata kunci lain.</div>';
-      return;
-    }
-    const sections = [
-      { label: "Pindah ke", types: ["section", "account"] },
-      { label: "Kategori", types: ["category"] },
-      { label: "Destinasi", types: ["destination"] }
-    ];
-    results.innerHTML = sections.map((section) => {
-      const items = state.commandItems.map((item, index) => ({ item, index })).filter(({ item }) => section.types.includes(item.type));
-      if (!items.length) return "";
-      return `<div class="command-group-label">${section.label}</div>${items.map(({ item, index }) => `<button type="button" class="command-result${index === 0 ? " active" : ""}" data-command-index="${index}"><span class="command-result-icon">${item.icon}</span><span><b>${escapeHtml(item.label)}</b><small>${item.type === "destination" ? escapeHtml(destinations.find((place) => place.id === item.target).location) : item.type === "category" ? "Filter destinasi berdasarkan kategori" : "Buka bagian ini"}</small></span><span>↵</span></button>`).join("")}`;
-    }).join("");
-  }
-  function executeCommand(item) {
-    closeModal();
-    if (item.type === "section") scrollToElement(item.target);
-    if (item.type === "account") openAccount();
-    if (item.type === "category") { setCategory(item.target, true); }
-    if (item.type === "destination") {
-      state.category = "all";
-      state.query = "";
-      id("destination-search").value = "";
-      renderFilters();
-      renderDestinations(false);
-      scrollToElement("explore");
-      window.setTimeout(() => {
-        const card = document.querySelector(`[data-destination="${item.target}"]`);
-        if (card) { card.classList.add("command-focus"); card.scrollIntoView({ behavior: "smooth", block: "center" }); window.setTimeout(() => card.classList.remove("command-focus"), 1100); }
-      }, 80);
-    }
-  }
-  function animateCards() {
-    const cards = $$(".destination-card");
-    if (window.Motion && typeof window.Motion.animate === "function" && cards.length) {
-      window.Motion.animate(cards, { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0)"] }, { duration: .34, delay: window.Motion.stagger ? window.Motion.stagger(.045) : 0, easing: "ease-out" });
-    }
-  }
-  function setupMotionInteractions() {
-    if (!window.Motion || typeof window.Motion.animate !== "function") return;
-    document.addEventListener("pointerover", (event) => {
-      const filter = event.target.closest(".filter-chip");
-      if (filter && !filter.contains(event.relatedTarget)) {
-        window.Motion.animate(filter, { scale: [1, 1.045] }, { duration: .16, easing: "ease-out" });
-      }
-    });
-    document.addEventListener("pointerout", (event) => {
-      const filter = event.target.closest(".filter-chip");
-      if (filter && !filter.contains(event.relatedTarget)) {
-        window.Motion.animate(filter, { scale: 1 }, { duration: .16, easing: "ease-out" });
-      }
-    });
-  }
-  function setupAnimations() {
-    if (window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      const animateHeroTitle = () => {
-        if (window.SplitText) {
-          gsap.registerPlugin(SplitText);
-          try {
-            const split = new SplitText(".hero-title", { type: "words,lines", linesClass: "split-line" });
-            gsap.from(split.words, { yPercent: 110, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .08 });
-            return;
-          } catch (error) {
-            console.warn("Animasi judul terpisah tidak tersedia; animasi lain tetap berjalan.", error);
-          }
-        }
-        gsap.from(".hero-title", { y: 22, opacity: 0, duration: .7, ease: "power2.out" });
-      };
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(animateHeroTitle);
-      else animateHeroTitle();
-      gsap.utils.toArray(".dashboard, .pockets-section, .explore-section, .planner-section, .history-section, .closing-banner").forEach((section) => {
-        gsap.from(section, { y: 24, opacity: 0, duration: .6, ease: "power2.out", scrollTrigger: { trigger: section, start: "top 88%", once: true } });
-      });
-      if (window.Lenis) {
-        state.lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: .9 });
-        state.lenis.on("scroll", ScrollTrigger.update);
-        gsap.ticker.add((time) => state.lenis.raf(time * 1000));
-        gsap.ticker.lagSmoothing(0);
-      }
-    } else if (window.Lenis && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      state.lenis = new Lenis({ duration: 1.05, smoothWheel: true });
-      state.lenis.on("scroll", () => {});
-      const raf = (time) => { state.lenis.raf(time); window.requestAnimationFrame(raf); };
-      window.requestAnimationFrame(raf);
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && state.lenis) {
-      state.lenis.destroy();
-      state.lenis = null;
-    }
-  }
-  function setupNavigation() {
-    const topbar = $(".topbar");
-    window.addEventListener("scroll", () => {
-      topbar.classList.toggle("is-shrunk", window.scrollY > 50);
-      const sections = ["home", "pockets", "explore", "history"];
-      let active = "home";
-      sections.forEach((sectionId) => {
-        const section = id(sectionId);
-        if (section && section.getBoundingClientRect().top < 170) active = sectionId;
-      });
-      $$(".nav-link").forEach((link) => link.classList.toggle("active", link.dataset.nav === active));
-      $$(".mobile-tabs a").forEach((link) => link.classList.toggle("active", link.dataset.mobileNav === active || (active === "explore" && link.dataset.mobileNav === "explore")));
-    }, { passive: true });
-    $$(".desktop-nav a, .mobile-tabs a").forEach((link) => link.addEventListener("click", (event) => {
+    renderDestinations();
+  });
+});
+
+searchInput.addEventListener("input", renderDestinations);
+document.querySelector("#header-search").addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.querySelector("#destinasi").scrollIntoView({ behavior: "smooth" });
+});
+document.querySelector("#reset-search").addEventListener("click", () => {
+  searchInput.value = "";
+  activeFilter = "Semua";
+  filterButtons.forEach((button) => {
+    const selected = button.dataset.filter === "Semua";
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  renderDestinations();
+  searchInput.focus();
+});
+document.querySelectorAll("[data-open-gallery]").forEach((button) => {
+  button.addEventListener("click", () => openGallery(0, button));
+});
+modalClose.addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (event) => {
+  if (event.target === modalBackdrop) closeModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (modalBackdrop.hidden) {
+    if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
       event.preventDefault();
-      const target = link.getAttribute("href").slice(1);
-      scrollToElement(target);
-    }));
+      searchInput.focus();
+    }
+    return;
   }
-  function setupEvents() {
-    document.addEventListener("click", (event) => {
-      const categoryButton = event.target.closest("[data-category]");
-      if (categoryButton) { setCategory(categoryButton.dataset.category); return; }
-      const actionElement = event.target.closest("[data-action]");
-      if (!actionElement) return;
-      const { action } = actionElement.dataset;
-      if (action === "command") startCommand();
-      if (action === "cart") scrollToElement("plan");
-      if (action === "history") scrollToElement("history");
-      if (action === "account") openAccount();
-      if (action === "topup") {
-        openModal("topup-modal");
-        window.setTimeout(() => id("topup-amount").focus(), 50);
-      }
-      if (action === "choose-topup") id("topup-amount").value = actionElement.dataset.amount;
-      if (action === "save-topup") {
-        const amount = Number(id("topup-amount").value);
-        if (!Number.isFinite(amount) || amount < 10000) { showToast("Nominal top up minimal Rp 10.000."); return; }
-        state.budget.balance += amount;
-        state.budget.total += amount;
-        save(STORAGE.budget, state.budget);
-        renderBudget();
-        closeModal();
-        showToast(`${formatMoney(amount)} berhasil ditambahkan ke saldo simulasi.`);
-      }
-      if (action === "promo") openModal("promo-modal");
-      if (action === "manage-pockets") { scrollToElement("pockets"); showToast("Pilih tombol Atur pada kantong yang ingin disesuaikan."); }
-      if (action === "edit-pocket") {
-        state.pocketEditing = actionElement.dataset.pocket;
-        const pocket = pockets.find((item) => item.id === state.pocketEditing);
-        id("pocket-modal-title").textContent = pocket.name;
-        id("pocket-modal-description").textContent = `Atur batas bujet untuk kategori ${pocket.name}.`;
-        id("pocket-amount").value = state.budget.pocketLimits[pocket.id] || 0;
-        openModal("pocket-modal");
-        window.setTimeout(() => id("pocket-amount").focus(), 50);
-      }
-      if (action === "save-pocket") {
-        const amount = Number(id("pocket-amount").value);
-        if (!Number.isFinite(amount) || amount < 0) { showToast("Masukkan batas bujet yang valid."); return; }
-        state.budget.pocketLimits[state.pocketEditing] = amount;
-        save(STORAGE.budget, state.budget);
-        renderPockets();
-        closeModal();
-        showToast("Batas bujet kantong berhasil diperbarui.");
-      }
-      if (action === "add-plan") addToCart(actionElement.dataset.destination);
-      if (action === "quantity") updateQuantity(actionElement.dataset.id, Number(actionElement.dataset.change));
-      if (action === "remove-item") { state.cart = state.cart.filter((item) => item.id !== actionElement.dataset.id); renderCart(); showToast("Destinasi dihapus dari rencana."); }
-      if (action === "close-modal") closeModal();
-      if (action === "receipt-done") { closeModal(); scrollToElement("explore"); }
-      if (action === "demo-login") completeLogin("Petualang Demo", "demo@ruangjelajah.local");
-      if (action === "copy-promo") {
-        const copied = id("promo-copied");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("JALANIN").then(() => copied.classList.add("visible")).catch(() => showToast("Kode promo: JALANIN"));
-        } else showToast("Kode promo: JALANIN");
-        window.setTimeout(() => copied.classList.remove("visible"), 1800);
-      }
-      if (action === "clear-filters") {
-        state.category = "all"; state.query = ""; id("destination-search").value = ""; renderFilters(); renderDestinations(true);
-      }
-    });
-    id("destination-search").addEventListener("input", (event) => { state.query = event.target.value; renderDestinations(true); });
-    id("sort-button").addEventListener("click", () => {
-      state.sortLowFirst = !state.sortLowFirst;
-      id("sort-button").innerHTML = `Harga: ${state.sortLowFirst ? "terendah" : "tertinggi"} <span>↕</span>`;
-      renderDestinations(true);
-    });
-    id("booking-form").addEventListener("submit", createBooking);
-    id("login-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const emailInput = id("login-email");
-      const passwordInput = id("login-password");
-      const error = id("login-error");
-      error.textContent = "";
-      if (!emailInput.validity.valid || !emailInput.value.trim()) { error.textContent = "Masukkan alamat email yang valid dulu, ya."; emailInput.focus(); return; }
-      if (passwordInput.value.length < 4) {
-        error.textContent = "Kata sandi perlu minimal 4 karakter. Coba lagi, ya.";
-        passwordInput.classList.remove("shake");
-        void passwordInput.offsetWidth;
-        passwordInput.classList.add("shake");
-        passwordInput.focus();
-        return;
-      }
-      const submit = id("login-submit");
-      submit.classList.add("loading");
-      submit.innerHTML = "Memeriksa...";
-      window.setTimeout(() => {
-        submit.classList.remove("loading");
-        submit.innerHTML = "✓ Berhasil";
-        const displayName = emailInput.value.split("@")[0].replace(/[._-]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-        completeLogin(displayName || "Petualang", emailInput.value);
-        window.setTimeout(() => { submit.innerHTML = 'Masuk <span>↗</span>'; }, 400);
-      }, 650);
-    });
-    id("toggle-password").addEventListener("click", () => {
-      const input = id("login-password");
-      const visible = input.type === "password";
-      input.type = visible ? "text" : "password";
-      id("toggle-password").textContent = visible ? "Sembunyi" : "Lihat";
-      id("toggle-password").setAttribute("aria-label", visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
-    });
-    id("command-input").addEventListener("input", (event) => renderCommandResults(event.target.value));
-    id("command-input").addEventListener("keydown", (event) => {
-      const buttons = $$(".command-result", id("command-results"));
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        state.commandActive = (state.commandActive + (event.key === "ArrowDown" ? 1 : -1) + state.commandItems.length) % state.commandItems.length;
-        buttons.forEach((button) => button.classList.toggle("active", Number(button.dataset.commandIndex) === state.commandActive));
-        buttons[state.commandActive]?.scrollIntoView({ block: "nearest" });
-      }
-      if (event.key === "Enter" && state.commandItems[state.commandActive]) executeCommand(state.commandItems[state.commandActive]);
-      if (event.key === "Escape") closeModal();
-    });
-    id("command-results").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-command-index]");
-      if (button) executeCommand(state.commandItems[Number(button.dataset.commandIndex)]);
-    });
-    document.addEventListener("keydown", (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); startCommand(); }
-      if (event.key === "Escape" && id("modal-backdrop").classList.contains("open")) closeModal();
-    });
-    id("modal-backdrop").addEventListener("click", (event) => {
-      if (event.target === id("modal-backdrop")) closeModal();
-    });
+  if (event.key === "Escape") closeModal();
+  if (modalContent.querySelector(".gallery-modal")) {
+    if (event.key === "ArrowRight") changeGallery(1);
+    if (event.key === "ArrowLeft") changeGallery(-1);
   }
-  function init() {
-    setupDate();
-    renderBudget();
-    renderPockets();
-    renderFilters();
-    renderDestinations(false);
-    renderHistory();
-    renderCart();
-    updateUser();
-    setupEvents();
-    setupNavigation();
-    setupMotionInteractions();
-    setupAnimations();
-  }
-  init();
-})();
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const primaryNav = document.querySelector("#primary-nav");
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Tutup navigasi" : "Buka navigasi");
+  primaryNav.classList.toggle("is-open", isOpen);
+});
+primaryNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    primaryNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Buka navigasi");
+  });
+});
+
+document.querySelector("#current-year").textContent = new Date().getFullYear();
+renderDestinations();
+renderGallery();

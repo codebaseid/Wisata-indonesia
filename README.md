@@ -1,16 +1,17 @@
-# Ruang Jelajah — Wisata Indonesia
+# Rona Nusantara
 
-Aplikasi wisata statis berbasis HTML, CSS, dan Vanilla JavaScript. Keranjang rencana, bujet simulasi, sesi demo, serta riwayat booking disimpan lokal di browser; tidak ada pembayaran atau backend sungguhan.
+Showcase wisata Indonesia berbasis HTML, CSS, dan Vanilla JavaScript. Tidak memerlukan backend, Node.js, proses build, atau akun pengguna.
 
-## Jalankan lokal
+## Jalankan secara lokal
 
-Buka `index.html` di browser. Koneksi internet diperlukan untuk font, foto, dan animasi CDN; ilustrasi utama dan fallback gambar tetap tersedia secara lokal di CSS/JavaScript.
+Buka `index.html` langsung di browser, atau gunakan ekstensi server statis di editor. Foto memerlukan koneksi internet; ilustrasi SVG Nusantara tampil otomatis jika gambar gagal dimuat.
 
 ## Deploy ke GitHub Pages
 
-1. Buat repository GitHub dan unggah `index.html`, `style.css`, `script.js`, serta `README.md` ke branch yang akan dipublikasikan.
+1. Buat repository GitHub dan unggah `index.html`, `style.css`, `script.js`, serta `README.md` ke branch yang akan dipakai.
 2. Buka **Settings → Pages** pada repository.
-3. Di bagian **Build and deployment**, pilih **Deploy from a branch**, pilih branch (umumnya `main`) dan folder **/(root)**, lalu tekan **Save**.
-4. Tunggu proses deployment selesai. Situs akan tersedia pada URL GitHub Pages yang ditampilkan di halaman Pages.
+3. Pada **Build and deployment**, pilih **Deploy from a branch**.
+4. Pilih branch publikasi (misalnya `main`) dan folder `/(root)`, lalu tekan **Save**.
+5. Tunggu proses publikasi selesai. Situs tersedia di URL GitHub Pages yang ditampilkan pada halaman Pages.
 
-Tidak diperlukan bundler, Node.js, proses build, atau backend.
+Semua file aplikasi menggunakan path relatif sehingga dapat dipublikasikan langsung dari root repository.

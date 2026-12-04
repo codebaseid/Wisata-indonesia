@@ -3,204 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F6EFE6">
-  <meta name="description" content="Rencanakan petualangan terbaikmu di Indonesia. Jelajahi destinasi, atur bujet, dan simulasikan booking dengan mudah.">
-  <title>Ruang Jelajah — Wisata Indonesia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Jelajahi pesona alam, bahari, pegunungan, dan warisan budaya Indonesia dalam satu galeri perjalanan.">
+  <title>Rona Nusantara — Jelajahi Keindahan Indonesia</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
-  <div class="site-shell">
-    <header class="topbar" id="top">
-      <a class="brand" href="#home" aria-label="Ruang Jelajah, ke beranda">
-        <span class="brand-mark" aria-hidden="true">rj.</span>
-        <span>ruang<span class="brand-light">jelajah</span></span>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#beranda" aria-label="Rona Nusantara, ke beranda">
+        <span class="brand-mark" aria-hidden="true">RN</span>
+        <span class="brand-copy"><strong>rona<span>nusantara</span></strong><small>Jelajah Indonesia</small></span>
       </a>
-      <nav class="desktop-nav" aria-label="Navigasi utama">
-        <a class="nav-link active" href="#home" data-nav="home">Beranda</a>
-        <a class="nav-link" href="#pockets" data-nav="pockets">Kantong bujet</a>
-        <a class="nav-link" href="#explore" data-nav="explore">Jelajah</a>
-        <a class="nav-link" href="#history" data-nav="history">Riwayat</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka navigasi">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#destinasi">Destinasi</a>
+        <a href="#galeri">Galeri Keindahan</a>
+        <a href="#wilayah">Pesona Wilayah</a>
       </nav>
-      <div class="top-actions">
-        <button class="command-hint" type="button" data-action="command" aria-label="Buka pencarian cepat"><span>⌕</span><kbd>Ctrl K</kbd></button>
-        <button class="account-chip" type="button" data-action="account"><span class="avatar-mini">A</span><span id="nav-user">Akun demo</span><span class="chevron">⌄</span></button>
+      <form class="header-search" role="search" id="header-search">
+        <label class="sr-only" for="site-search">Cari destinasi, wilayah, atau kategori</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="site-search" type="search" placeholder="Cari keindahan..." autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1752153417364-2e41ffac2db3?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8" alt="Pura di tepi laut Bali dengan langit senja" fetchpriority="high" onerror="useImageFallback(this)">
+      <div class="hero-shade"></div>
+      <div class="hero-content page-width">
+        <p class="eyebrow eyebrow-light"><span></span> Sejuta cerita, satu Nusantara</p>
+        <h1 id="hero-title">Temukan indahnya<br><em>Indonesia.</em></h1>
+        <p class="hero-lede">Dari debur ombak hingga puncak berkabut, dari jejak leluhur sampai senyum masyarakatnya — selalu ada keajaiban untuk ditemukan.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#destinasi">Jelajahi destinasi <span aria-hidden="true">↗</span></a>
+          <button class="text-button text-button-light" type="button" data-open-gallery>Jelajahi galeri <span aria-hidden="true">→</span></button>
+        </div>
       </div>
-    </header>
+      <div class="hero-caption"><span>01 / 08</span><span>Uluwatu, Bali</span></div>
+      <a class="scroll-cue" href="#destinasi" aria-label="Gulir ke destinasi"><span></span></a>
+    </section>
 
-    <main>
-      <section class="hero section-wrap" id="home">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> RUANG KECIL UNTUK PETUALANGAN BESAR</div>
-          <h1 class="hero-title">Pergi jauh,<br><span>pulang membawa</span><br><em>cerita.</em></h1>
-          <p class="hero-lead">Atur bujet, temukan tempat baru, dan wujudkan perjalanan impianmu. Indonesia selalu punya cerita berikutnya.</p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#explore">Mulai jelajah <span aria-hidden="true">↗</span></a>
-            <button class="text-button" type="button" data-action="command"><span class="play-icon">▶</span> Cari ide liburan</button>
-          </div>
-          <div class="hero-footnote"><div class="avatar-stack"><span>🌿</span><span>🌊</span><span>⛰️</span></div><span><b>17.000+</b> pulau, satu perjalananmu</span></div>
-        </div>
-        <div class="hero-art" aria-label="Ilustrasi perjalanan ke pegunungan Indonesia">
-          <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
-          <div class="art-mountain mountain-back"></div><div class="art-mountain mountain-front"></div>
-          <div class="art-water"></div><div class="art-palm palm-one">♧</div><div class="art-palm palm-two">♧</div>
-          <div class="art-label"><span class="label-pin">✦</span><span><b>Selalu ada jalan</b><small>untuk pulang ke alam</small></span></div>
-          <div class="art-sticker">INDONESIA<br><span>↗ 6° 10' S</span></div>
-          <div class="art-caption">Cerita baik<br>dimulai di sini.</div>
-        </div>
-      </section>
+    <section class="intro-strip" aria-label="Tentang Rona Nusantara">
+      <div class="page-width intro-inner">
+        <span class="intro-label">17.000+ pulau</span>
+        <p>Sebuah negeri, <em>tak terhitung keindahan.</em></p>
+        <span class="intro-note">Dari barat hingga timur Indonesia <span aria-hidden="true">✳</span></span>
+      </div>
+    </section>
 
-      <section class="dashboard section-wrap" aria-label="Ringkasan perjalanan">
-        <div class="dashboard-heading">
-          <div><p class="overline">DASHBOARD PERJALANAN</p><h2>Hai, <span id="greeting-name">Petualang</span> <span class="wave">✳</span></h2><p class="date-line" id="today-date"></p></div>
-          <button class="button button-outline" type="button" data-action="topup">＋ Top up bujet</button>
-        </div>
-        <div class="dashboard-grid">
-          <article class="budget-card main-budget">
-            <div class="budget-card-top"><span class="card-kicker">BUJET LIBURAN TERSISA</span><span class="tiny-icon">↗</span></div>
-            <div class="money-amount" id="budget-remaining">Rp 12.000.000</div>
-            <p class="card-note">dari <strong id="budget-total">Rp 12.000.000</strong> bujet perjalananmu</p>
-            <div class="budget-meter"><div class="meter-head"><span>Sudah digunakan</span><strong id="budget-percent">0%</strong></div><div class="progress-track"><span id="budget-progress"></span></div></div>
-            <div class="budget-bottom"><span>Periode liburan</span><strong id="period-progress">Hari ini · 0% periode</strong></div>
-          </article>
-          <article class="budget-card balance-card">
-            <div class="budget-card-top"><span class="card-kicker">SALDO PERJALANAN</span><span class="balance-symbol">◎</span></div>
-            <div class="money-amount" id="travel-balance">Rp 8.500.000</div>
-            <p class="card-note">saldo simulasi untuk rencana serumu</p>
-            <button class="button button-light button-small" type="button" data-action="topup">Isi saldo simulasi <span>↗</span></button>
-          </article>
-        </div>
-        <div class="quick-actions" aria-label="Aksi cepat">
-          <button type="button" class="quick-action" data-action="cart"><span class="quick-icon icon-plan">▣</span><span><b>Buka rencana</b><small><span id="plan-count">0</span> destinasi dipilih</small></span><span class="quick-arrow">↗</span></button>
-          <button type="button" class="quick-action" data-action="promo"><span class="quick-icon icon-promo">✳</span><span><b>Cek promo</b><small>Voucher untukmu</small></span><span class="quick-arrow">↗</span></button>
-          <button type="button" class="quick-action" data-action="history"><span class="quick-icon icon-history">↺</span><span><b>Riwayat booking</b><small><span id="history-count">0</span> perjalanan</small></span><span class="quick-arrow">↗</span></button>
-        </div>
-      </section>
-
-      <section class="pockets-section section-wrap" id="pockets">
+    <section class="section destinations-section" id="destinasi" aria-labelledby="destinations-title">
+      <div class="page-width">
         <div class="section-heading">
-          <div><p class="overline">BIAR JALAN-JALAN TETAP TERENCANA</p><h2>Kantong <span>petualangan.</span></h2><p class="section-subtitle">Pisahkan bujetmu, biar tiap cerita punya porsinya sendiri.</p></div>
-          <button class="simple-link" type="button" data-action="manage-pockets">Atur semua kantong <span>↗</span></button>
+          <div>
+            <p class="eyebrow"><span></span> Pilih perjalananmu</p>
+            <h2 id="destinations-title">Keindahan yang <em>memanggil.</em></h2>
+          </div>
+          <p class="section-description">Setiap sudut punya kisah. Temukan tempat yang ingin kamu kenang selamanya.</p>
         </div>
-        <div class="pocket-grid" id="pocket-grid"></div>
-      </section>
 
-      <section class="explore-section section-wrap" id="explore">
-        <div class="section-heading explore-heading">
-          <div><p class="overline">PILIH JALAN CERITAMU</p><h2>Indonesia, <span>menunggumu.</span></h2><p class="section-subtitle">Dari ujung barat sampai timur, perjalanan seru dimulai dari sini.</p></div>
-          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="destination-search" type="search" placeholder="Cari destinasi, kota..." autocomplete="off" aria-label="Cari destinasi"></div>
+        <div class="discovery-tools">
+          <div class="filter-list" role="group" aria-label="Filter kategori destinasi">
+            <button type="button" class="filter-chip is-active" data-filter="Semua" aria-pressed="true">Semua <span>10</span></button>
+            <button type="button" class="filter-chip" data-filter="Pantai &amp; Bahari" aria-pressed="false">Pantai &amp; Bahari</button>
+            <button type="button" class="filter-chip" data-filter="Pegunungan &amp; Alam" aria-pressed="false">Pegunungan &amp; Alam</button>
+            <button type="button" class="filter-chip" data-filter="Budaya &amp; Warisan" aria-pressed="false">Budaya &amp; Warisan</button>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
         </div>
-        <div class="filter-row" id="category-filters" role="group" aria-label="Filter kategori"></div>
-        <div class="results-meta"><span id="results-label">12 cerita untuk dijelajahi</span><button class="sort-button" id="sort-button" type="button" aria-label="Urutkan harga">Harga: terendah <span>↕</span></button></div>
+
         <div class="destination-grid" id="destination-grid" aria-live="polite"></div>
-        <div class="empty-state hidden" id="empty-state"><span>⌕</span><h3>Belum ketemu ceritanya</h3><p>Coba kata kunci atau kategori yang berbeda, ya.</p><button class="button button-outline" type="button" data-action="clear-filters">Lihat semua destinasi</button></div>
-      </section>
-
-      <section class="planner-section section-wrap" id="plan">
-        <div class="section-heading">
-          <div><p class="overline">SATUKAN SEMUA IDE SERU</p><h2>Rencana <span>perjalananmu.</span></h2><p class="section-subtitle">Atur jumlah tamu, cek total, lalu simulasikan booking.</p></div>
-          <span class="plan-count-badge"><span id="plan-count-large">0</span> pilihan</span>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>Belum menemukan yang dicari</h3>
+          <p>Coba kata kunci atau kategori lain untuk menemukan pesona Nusantara.</p>
+          <button class="button button-dark" type="button" id="reset-search">Lihat semua destinasi</button>
         </div>
-        <div class="planner-layout">
-          <div class="cart-panel">
-            <div class="panel-heading"><h3>Destinasi pilihan</h3><span id="cart-summary-count">0 item</span></div>
-            <div id="cart-items" class="cart-items"></div>
-            <div class="cart-empty" id="cart-empty"><div class="empty-illustration">✈</div><h3>Rencanamu masih kosong</h3><p>Temukan destinasi yang bikin kamu jatuh hati.</p><a class="button button-dark button-small" href="#explore">Cari destinasi <span>↗</span></a></div>
-            <div class="cart-total" id="cart-total">
-              <div><span>Subtotal paket</span><strong id="cart-subtotal">Rp 0</strong></div>
-              <div><span>Asuransi & layanan simulasi</span><strong id="cart-fee">Rp 0</strong></div>
-              <div class="total-line"><span>Total pembayaran</span><strong id="cart-grand-total">Rp 0</strong></div>
-              <p class="fee-note" id="fee-note">Biaya layanan Rp 15.000 · Gratis untuk subtotal di atas Rp 3.000.000</p>
-            </div>
-          </div>
-          <form class="booking-form" id="booking-form" novalidate>
-            <div class="form-header"><span class="form-step">LANGKAH TERAKHIR</span><h3>Siap berangkat?</h3><p>Isi detail perjalananmu untuk membuat e-ticket simulasi.</p></div>
-            <label for="booking-name">Nama lengkap</label><input id="booking-name" name="name" type="text" autocomplete="name" placeholder="Nama sesuai identitas" required>
-            <label for="booking-contact">Email atau nomor HP</label><input id="booking-contact" name="contact" type="text" autocomplete="email" placeholder="kamu@email.com" required>
-            <label for="booking-date">Tanggal berangkat</label><input id="booking-date" name="date" type="date" required>
-            <label for="payment-method">Metode pembayaran</label>
-            <select id="payment-method" name="payment" required><option value="Transfer Bank">Transfer Bank</option><option value="E-Wallet">E-Wallet</option><option value="Bayar di Tempat">Bayar di Tempat</option></select>
-            <div class="form-inline-note"><span>♧</span> Ini simulasi — tidak ada pembayaran sungguhan.</div>
-            <button class="button button-dark booking-submit" type="submit">Buat booking simulasi <span>↗</span></button>
-            <p class="form-error" id="booking-error" role="alert"></p>
-          </form>
-        </div>
-      </section>
-
-      <section class="history-section section-wrap" id="history">
-        <div class="section-heading">
-          <div><p class="overline">JEJAK CERITA YANG SUDAH DIBUAT</p><h2>Riwayat <span>perjalanan.</span></h2><p class="section-subtitle">Semua simulasi booking tersimpan di perangkat ini.</p></div>
-          <button class="simple-link" type="button" data-action="history">Lihat semua <span>↗</span></button>
-        </div>
-        <div id="history-list" class="history-list"></div>
-        <div id="history-empty" class="history-empty"><span>↺</span><div><b>Belum ada riwayat</b><p>Booking simulasi pertamamu akan muncul di sini.</p></div></div>
-      </section>
-
-      <section class="closing-banner section-wrap">
-        <div><p class="overline">LANGKAH KECIL, CERITA BESAR</p><h2>Yuk, bikin rencana<br>yang jadi kenangan.</h2><a href="#explore" class="button button-light">Temukan tujuanmu <span>↗</span></a></div>
-        <div class="closing-stamp">R<br><span>J</span></div>
-        <div class="closing-decoration">✳</div>
-      </section>
-    </main>
-    <footer class="footer section-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark">rj.</span><span>ruang<span class="brand-light">jelajah</span></span></a><p>Dirancang untuk perjalanan yang lebih berarti.</p><span>© <span id="year"></span> Ruang Jelajah · Simulasi wisata Indonesia</span></footer>
-  </div>
-
-  <nav class="mobile-tabs" aria-label="Navigasi bawah">
-    <a href="#explore" data-mobile-nav="explore"><span>⌕</span><small>Jelajah</small></a>
-    <a href="#pockets" data-mobile-nav="pockets"><span>▤</span><small>Kantong</small></a>
-    <a href="#plan" data-mobile-nav="plan" class="mobile-plan-tab"><span>▣<i id="mobile-cart-count">0</i></span><small>Rencana</small></a>
-    <a href="#history" data-mobile-nav="history"><span>↺</span><small>Riwayat</small></a>
-    <button type="button" data-action="account"><span>☺</span><small>Akun</small></button>
-  </nav>
-
-  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
-    <section class="modal command-modal" id="command-modal" role="dialog" aria-modal="true" aria-labelledby="command-title">
-      <div class="command-input-row"><span>⌕</span><input id="command-input" type="search" placeholder="Cari destinasi atau bagian..." autocomplete="off"><kbd>ESC</kbd></div>
-      <h2 class="sr-only" id="command-title">Pencarian cepat</h2><div class="command-results" id="command-results"></div>
-      <div class="command-footer"><span>↑↓ untuk memilih</span><span><kbd>ENTER</kbd> buka pilihan</span><span><kbd>ESC</kbd> tutup</span></div>
-    </section>
-    <section class="modal login-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
-      <button class="modal-close" type="button" data-action="close-modal" aria-label="Tutup">×</button>
-      <div class="login-art"><span class="login-mark">rj.</span><p>Perjalanan baik<br>dimulai dari<br><em>rencana kecil.</em></p><span class="login-art-note">RUANG JELAJAH · INDONESIA</span></div>
-      <div class="login-content">
-        <div class="login-form-view" id="login-form-view">
-          <p class="overline">SENANG BERTEMU LAGI</p><h2 id="login-title">Masuk ke<br>ruangmu.</h2><p class="login-subtitle">Simpan rencana dan lanjutkan petualanganmu.</p>
-          <form id="login-form" novalidate>
-            <label for="login-email">Email</label><input id="login-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
-            <label for="login-password">Kata sandi</label><div class="password-field"><input id="login-password" type="password" autocomplete="current-password" placeholder="Minimal 4 karakter" required><button type="button" id="toggle-password" aria-label="Tampilkan kata sandi">Lihat</button></div>
-            <p class="login-error" id="login-error" role="alert"></p><button class="button button-dark login-submit" type="submit" id="login-submit">Masuk <span>↗</span></button>
-          </form>
-          <div class="login-divider"><span>atau</span></div><button class="demo-login" type="button" data-action="demo-login"><span>✦</span> Masuk instan sebagai demo</button>
-          <p class="login-disclaimer">Demo lokal saja — akunmu tidak dikirim atau disimpan ke server.</p>
-        </div>
-        <div class="login-success hidden" id="login-success"><div class="success-check">✓</div><p class="overline">BERHASIL MASUK</p><h2>Halo,<br><span id="success-name">Petualang</span>!</h2><p>Ruang perjalananmu sudah siap.</p></div>
       </div>
     </section>
-    <section class="modal receipt-modal" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
-      <button class="modal-close receipt-close" type="button" data-action="close-modal" aria-label="Tutup">×</button>
-      <div class="receipt-top"><span class="receipt-check">✓</span><p class="overline">RENCANA TERKUNCI</p><h2 id="receipt-title">Booking<br><em>berhasil!</em></h2><p>Asyik, ceritamu berikutnya makin dekat.</p></div>
-      <div class="receipt-ticket"><div class="ticket-head"><span>RUANG JELAJAH</span><span id="receipt-code">RJ-000000</span></div><div id="receipt-destinations" class="receipt-destinations"></div><div class="ticket-details"><div><small>NAMA PEMESAN</small><b id="receipt-name">-</b></div><div><small>TANGGAL BERANGKAT</small><b id="receipt-date">-</b></div><div><small>METODE PEMBAYARAN</small><b id="receipt-payment">-</b></div><div><small>TOTAL SIMULASI</small><b id="receipt-total">Rp 0</b></div></div><div class="ticket-barcode">▥ ▥ ▥ ▥ ▥ ▥ ▥ ▥ ▥ ▥ ▥</div></div>
-      <p class="receipt-disclaimer">E-ticket simulasi · Tidak berlaku sebagai tiket perjalanan resmi.</p><button class="button button-dark receipt-done" type="button" data-action="receipt-done">Kembali menjelajah <span>↗</span></button>
+
+    <section class="region-section" id="wilayah" aria-labelledby="regions-title">
+      <div class="page-width">
+        <div class="region-intro">
+          <p class="eyebrow eyebrow-light"><span></span> Dari Sabang sampai Merauke</p>
+          <h2 id="regions-title">Tiga wajah, satu<br><em>keajaiban.</em></h2>
+          <p>Indonesia bukan sekadar tempat di peta. Ia adalah perpaduan lanskap, tradisi, dan kehidupan yang tumbuh berdampingan.</p>
+        </div>
+        <div class="region-grid">
+          <article class="region-card region-coast">
+            <img class="region-photo" src="https://plus.unsplash.com/premium_photo-1668883189152-d771c402c385?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxM2MyMDI3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" loading="lazy" onerror="useImageFallback(this)">
+            <span class="region-number">01</span>
+            <div><p>Pesisir &amp; laut</p><h3>Ruang biru<br>tanpa batas.</h3><span class="region-examples">Raja Ampat · Komodo · Bali</span></div>
+            <span class="region-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="region-card region-highland">
+            <img class="region-photo" src="https://plus.unsplash.com/premium_photo-1730035377575-67e5522b09c9?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" onerror="useImageFallback(this)">
+            <span class="region-number">02</span>
+            <div><p>Dataran tinggi &amp; alam</p><h3>Hening di antara<br>awan.</h3><span class="region-examples">Bromo · Dieng · Lombok</span></div>
+            <span class="region-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="region-card region-heritage">
+            <img class="region-photo" src="https://plus.unsplash.com/premium_photo-1677829177642-30def98b0963?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="" loading="lazy" onerror="useImageFallback(this)">
+            <span class="region-number">03</span>
+            <div><p>Situs budaya &amp; spiritual</p><h3>Jejak yang<br>bercerita.</h3><span class="region-examples">Bali · Yogyakarta · Toraja</span></div>
+            <span class="region-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="modal pocket-modal" id="pocket-modal" role="dialog" aria-modal="true" aria-labelledby="pocket-modal-title">
-      <button class="modal-close" type="button" data-action="close-modal" aria-label="Tutup">×</button><p class="overline">ATUR BATAS KANTONG</p><h2 id="pocket-modal-title">Bujet kantong</h2><p id="pocket-modal-description">Sesuaikan bujet kategori ini.</p><label for="pocket-amount">Batas bujet (Rp)</label><input id="pocket-amount" type="number" min="0" step="50000" inputmode="numeric"><p class="modal-helper">Jumlah bujet semua kantong tidak dibatasi oleh saldo simulasi.</p><button class="button button-dark" type="button" data-action="save-pocket">Simpan bujet <span>↗</span></button>
+
+    <section class="section gallery-section" id="galeri" aria-labelledby="gallery-title">
+      <div class="page-width">
+        <div class="section-heading gallery-heading">
+          <div>
+            <p class="eyebrow"><span></span> Potongan keindahan</p>
+            <h2 id="gallery-title">Sekilas, lalu <em>jatuh hati.</em></h2>
+          </div>
+          <button class="text-button" type="button" data-open-gallery>Lihat galeri penuh <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-label="Galeri foto keindahan Indonesia"></div>
+      </div>
     </section>
-    <section class="modal pocket-modal topup-modal" id="topup-modal" role="dialog" aria-modal="true" aria-labelledby="topup-title">
-      <button class="modal-close" type="button" data-action="close-modal" aria-label="Tutup">×</button><p class="overline">TAMBAH RUANG UNTUK JALAN-JALAN</p><h2 id="topup-title">Top up simulasi</h2><p>Saldo ini hanya untuk membantu menghitung rencana perjalananmu.</p><label for="topup-amount">Nominal top up (Rp)</label><input id="topup-amount" type="number" min="10000" step="50000" inputmode="numeric" value="500000"><div class="topup-choices"><button type="button" data-action="choose-topup" data-amount="250000">Rp 250 rb</button><button type="button" data-action="choose-topup" data-amount="500000">Rp 500 rb</button><button type="button" data-action="choose-topup" data-amount="1000000">Rp 1 jt</button></div><button class="button button-dark" type="button" data-action="save-topup">Tambah saldo <span>↗</span></button>
+
+    <section class="closing-banner">
+      <div class="page-width closing-inner">
+        <p class="eyebrow eyebrow-light"><span></span> Indonesia menantimu</p>
+        <h2>Jadikan rasa ingin tahu<br><em>sebuah perjalanan.</em></h2>
+        <a class="button button-light" href="#destinasi">Temukan tempat berikutnya <span aria-hidden="true">↗</span></a>
+        <span class="closing-stamp" aria-hidden="true">ID<br>✳</span>
+      </div>
     </section>
-    <section class="modal promo-modal" id="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promo-title">
-      <button class="modal-close" type="button" data-action="close-modal" aria-label="Tutup">×</button><div class="promo-burst">✳</div><p class="overline">SEDIKIT KEJUTAN BUATMU</p><h2 id="promo-title">Kode ceritamu<br><em>adalah: JALANIN</em></h2><p>Pakai kode ini saat simulasi booking untuk mengingat promo favoritmu. (Belum ada diskon yang diterapkan.)</p><button class="button button-dark" type="button" data-action="copy-promo">Salin kode promo <span>↗</span></button><span class="promo-copied" id="promo-copied">Kode tersalin!</span>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#beranda">
+          <span class="brand-mark" aria-hidden="true">RN</span>
+          <span class="brand-copy"><strong>rona<span>nusantara</span></strong><small>Jelajah Indonesia</small></span>
+        </a>
+        <p>Ruang kecil untuk merayakan alam, budaya, dan cerita indah dari seluruh penjuru Indonesia.</p>
+      </div>
+      <div class="footer-links">
+        <h2>Jelajahi</h2>
+        <a href="#destinasi">Destinasi</a>
+        <a href="#galeri">Galeri keindahan</a>
+        <a href="#wilayah">Pesona wilayah</a>
+      </div>
+      <div class="footer-note">
+        <h2>Catatan visual</h2>
+        <p>Foto ditampilkan dari Unsplash. Hak cipta foto tetap milik fotografer masing-masing dan mengikuti ketentuan lisensi Unsplash.</p>
+        <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Tentang lisensi foto ↗</a>
+      </div>
+    </div>
+    <div class="page-width footer-bottom"><span>© <span id="current-year"></span> Rona Nusantara</span><span>Dibuat dengan rasa ingin tahu, untuk Indonesia.</span><a href="#beranda">Kembali ke atas ↑</a></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="showcase-modal" id="showcase-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal-close" type="button" aria-label="Tutup">×</button>
+      <div class="modal-content" id="modal-content"></div>
     </section>
   </div>
-  <div class="toast-region" id="toast-region" aria-live="polite"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
-  <script src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
